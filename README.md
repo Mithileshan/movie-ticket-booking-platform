@@ -67,60 +67,6 @@ A full-stack movie ticketing platform supporting user authentication, movie brow
 
 ---
 
-## Tech Stack
-
-| Layer | Technology | Version |
-|-------|-----------|---------|
-| Frontend | React | 16.11.0 |
-| State Mgmt | Redux | 4.0+ |
-| UI Framework | Material-UI | 4.6+ |
-| Backend | Node.js | 16-alpine |
-| API Server | Express.js | 4.16+ |
-| Database | MongoDB | 6 |
-| ODM | Mongoose | 5.5+ |
-| Authentication | JWT + bcryptjs | 8.5+ / 2.4+ |
-| API Docs | Swagger-UI + swagger-jsdoc | Latest |
-| File Upload | Multer | 1.4+ |
-| Utilities | Moment.js, Chart.js, qrcode | Latest |
-| Containerization | Docker & Docker Compose | Latest |
-| Reverse Proxy | Nginx | Alpine |
-
----
-
-## Project Structure
-
-```
-movie-ticket-booking-platform/
-├── client/                          # React Frontend
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── redux/
-│   │   └── App.js
-│   ├── Dockerfile
-│   ├── nginx.conf
-│   └── package.json
-│
-├── server/                          # Node.js Backend
-│   ├── src/
-│   │   ├── routes/
-│   │   ├── models/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── config/
-│   │   └── index.js
-│   ├── scripts/seed.js              # Idempotent seed script
-│   ├── Dockerfile
-│   ├── package.json
-│   └── .env
-│
-├── docker-compose.yml               # Production orchestration
-├── docker-compose.dev.yml           # Development setup
-└── README.md
-```
-
----
-
 ## Environment Variables
 
 ### Backend (server/.env)
@@ -187,15 +133,6 @@ npm start
 ```
 
 ---
-
-## Demo Data
-
-Demo data auto-seeds on first startup:
-
-- **5 movies**: Inception, Dark Knight, Interstellar, Pulp Fiction, The Matrix
-- **4 cinemas**: Major city locations with 120-seat layouts
-- **80 showtimes**: 2-week schedule across all cinemas/movies
-- **Admin user**: `admin@demo.com` / `Admin@123`
 
 ### Idempotent Seeding
 
@@ -282,61 +219,6 @@ docker compose logs -f mongo
 - **Frontend**: Multi-stage build using nginx:alpine (40MB)
 - **Health checks**: Built-in for auto-recovery
 - `.dockerignore`: Optimized build context
-
----
-
-## Security & Production
-
-### Authentication & Encryption
-
-- Password hashing: bcryptjs (10 salt rounds)
-- Token-based auth: JWT with configurable expiry
-- Input validation: Schema validation via Mongoose
-- CORS protection: Configuration via CLIENT_URL environment variable
-
-### Network Security
-
-- Nginx security headers:
-  - X-Frame-Options: SAMEORIGIN (prevents clickjacking)
-  - X-Content-Type-Options: nosniff (prevents MIME sniffing)
-  - X-XSS-Protection: 1; mode=block
-  - Referrer-Policy: no-referrer-when-downgrade
-
-### Production Checklist
-
-- [ ] Environment variables secured (use .env.production)
-- [ ] MongoDB Atlas cluster configured
-- [ ] JWT_SECRET generated: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
-- [ ] Email credentials configured
-- [ ] CORS CLIENT_URL set to production domain
-- [ ] HTTPS/SSL certificates ready
-- [ ] SEED_ON_START=false for persistent data
-- [ ] Database backups configured
-
----
-
-## Deployment Ready
-
-The application is **deployment-ready** and configured for:
-
-- **Render** (recommended) — native Docker support, auto-HTTPS
-- **Railway** — simple GitHub integration
-- **Heroku** — git-based deployment
-- **AWS ECS** — container orchestration
-- **DigitalOcean Kubernetes** — production-grade scaling
-
-Detailed deployment guides for each platform available upon request.
-
----
-
-## Future Enhancements
-
-- Redis caching layer for seat locking
-- Payment gateway integration (Stripe/Razorpay)
-- WebSocket support for real-time updates
-- CI/CD pipeline with GitHub Actions
-- Advanced analytics and reporting
-- Microservices architecture refactor
 
 ---
 
