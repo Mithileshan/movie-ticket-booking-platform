@@ -1,6 +1,6 @@
 # Movie Ticket Booking Platform
 
-Full-stack production-ready movie ticket booking system built with MERN stack and containerized using Docker Compose.
+Full-stack movie browsing, seat booking, and cinema administration demo built with React, Express, Node.js, and MongoDB.
 
 ![Docker](https://img.shields.io/badge/docker-ready-blue?style=flat-square)
 ![Node.js](https://img.shields.io/badge/node-18+-green?style=flat-square)
@@ -9,6 +9,12 @@ Full-stack production-ready movie ticket booking system built with MERN stack an
 ![Express](https://img.shields.io/badge/express-4.16+-FF6347?style=flat-square)
 
 ---
+
+## Application preview
+
+![Historical movie booking homepage](Assets/2024-08-17-23-10-25.png)
+
+The screenshot shows the original movie browsing interface. This verification pass syntax-checked 20 tracked backend JavaScript files and parsed the package manifests and Compose configuration. It did not run the browser, database, or email flows.
 
 ## Overview
 
@@ -138,7 +144,7 @@ npm start
 
 Seed script checks if data exists before insertion — safe to restart containers without duplicate data.
 
-### Manual Reset
+### Manual reset for disposable local data
 
 ```bash
 # Delete database and reseed
